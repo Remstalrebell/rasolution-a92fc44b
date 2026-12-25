@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getArticle } from "@/data/ratgeber";
-
-const SITE = "https://rasolution.io";
+import { getCanonicalUrl, normalizeRoutePath } from "@/lib/seoUrl";
 
 type Meta = { title: string; description: string; noindex?: boolean; follow?: boolean };
 
@@ -16,8 +15,8 @@ export const routeMeta: Record<string, Meta> = {
     description: "Ausgewählte Tools für digitales Business, Automatisierung und Business-Finanzen – für Entlastung und Transparenz im Unternehmensalltag.",
   },
   "/mobilitaetsmanagement": {
-    title: "Mobilitätsmanagement & Refurbished E-Bikes | Rasolution",
-    description: "Geprüfte Leasingrückläufer und Refurbished E-Bikes deutlich unter UVP, Ratgeber zu Diensträdern und der 0,25 %-Regel sowie Mobilitätskonzepte für Unternehmen.",
+    title: "Fuhrpark- & Mobilitätsmanagement: TCO & ERP | Rasolution",
+    description: "Fuhrpark- & Mobilitätsmanagement für Unternehmen: TCO-Beratung, ERP-Prozesse im Fahrradhandel, geprüfte Refurbished E-Bikes und 0,25-%-Ersparnisrechner.",
   },
   "/ratgeber": {
     title: "Ratgeber Fuhrpark & Mobilität | Rasolution",
@@ -44,6 +43,7 @@ export const routeMeta: Record<string, Meta> = {
 const fallback: Meta = { title: "Rasolution", description: routeMeta["/"].description, noindex: true };
 
 export const getRouteMeta = (path: string): Meta => {
+  path = normalizeRoutePath(path);
   if (routeMeta[path]) return routeMeta[path];
   if (path.startsWith("/ratgeber/")) {
     const a = getArticle(path.slice("/ratgeber/".length));
@@ -68,9 +68,9 @@ export const useRouteMeta = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+    const path = normalizeRoutePath(pathname);
     const m = getRouteMeta(path);
-    const url = SITE + (path === "/" ? "/" : path);
+    const url = getCanonicalUrl(path);
 
     document.title = m.title;
     setMeta("name", "description", m.description);

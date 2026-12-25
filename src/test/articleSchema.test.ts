@@ -12,7 +12,7 @@ describe("Article trust metadata", () => {
       expect(schema.publisher).toEqual({ "@type": "Organization", name: "RASOLUTION" });
       expect(schema.headline).toBe(article.title);
       expect(schema.dateModified).toBe("2026-11-21");
-      expect(schema.mainEntityOfPage).toBe(`https://rasolution.lovable.app/ratgeber/${article.slug}`);
+      expect(schema.mainEntityOfPage).toBe(`https://rasolution.io/ratgeber/${article.slug}/`);
       expect(schema.citation.length).toBeGreaterThanOrEqual(2);
     }
   });

@@ -6,9 +6,12 @@ import { AppRoutes } from "./App";
 import { getRouteMeta } from "./hooks/useRouteMeta";
 import { getArticle } from "./data/ratgeber";
 import { getArticleSchema } from "./lib/articleSchema";
+import { getCanonicalUrl, normalizeRoutePath } from "./lib/seoUrl";
 
 /** Build-time only: renders one route to static HTML plus its head data. */
 export const render = (path: string) => {
+  path = normalizeRoutePath(path);
+  const url = getCanonicalUrl(path);
   const html = renderToString(
     <QueryClientProvider client={new QueryClient()}>
       <TooltipProvider>
@@ -22,6 +25,6 @@ export const render = (path: string) => {
   const article = path.startsWith("/ratgeber/") ? getArticle(path.slice(10)) : undefined;
   const schema = article
     ? getArticleSchema(article)
-    : { "@context": "https://schema.org", "@type": "WebPage", name: meta.title, description: meta.description, url: "https://rasolution.io" + path, publisher: { "@type": "Organization", name: "Rasolution" } };
-  return { html, meta, schema };
+    : { "@context": "https://schema.org", "@type": "WebPage", name: meta.title, description: meta.description, url, publisher: { "@type": "Organization", name: "Rasolution" } };
+  return { html, meta, schema, url };
 };

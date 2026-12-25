@@ -1,5 +1,11 @@
 # Layout-Aufgaben
 
+# SEO-CTR und Canonical
+
+- [x] Sitemap, Canonical und strukturierte URLs mit Trailing Slash vereinheitlichen
+- [x] Gewünschte Suchvorschau-Texte für TCO, Refurbished, Akku und Mobilität setzen
+- [x] Alle 16 vorgerenderten Seiten und 47 Tests prüfen; geprüften Stand committen
+
 - [x] Header und zentrale Container für Standard- und Ultrawide-Displays erweitern
 - [x] Ratgeber-, Mobilitäts- und Fließtext-Grids responsiv anpassen
 - [x] Standard-, Desktop- und Ultrawide-Layouts in der Vorschau prüfen

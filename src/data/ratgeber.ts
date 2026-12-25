@@ -145,8 +145,8 @@ const baseArticles: Article[] = [
   {
     slug: "refurbished-ebikes-b2b-fuhrpark",
     title: "Refurbished E-Bikes im Unternehmen: Nachhaltigkeit, ESG-Kriterien & Kosteneffizienz",
-    metaTitle: "Refurbished E-Bikes im Unternehmen: ESG & Kosteneffizienz | Rasolution",
-    description: "Warum aufbereitete Leasingrückläufer für Unternehmensflotten sinnvoll sind: CO₂-Einsparung, ESG- und CSRD-Bezug, Qualitätsprozess, Kostenvorteile und Praxisbeispiel.",
+    metaTitle: "Leasingrückläufer E-Bikes & Refurbished-Flotten im B2B-Check (2027)",
+    description: "Lohnen sich E-Bike Leasingrückläufer für Unternehmen? bis zu 40 % Preisvorteil, Garantie, Akku-Prüfung & steuerliche 0,25-%-Regelung im Praxisvergleich.",
     teaser: "Aufbereitete Leasingrückläufer sparen Ressourcen und Budget. So bewerten Sie Qualität, ESG-Wirkung und Wirtschaftlichkeit für Ihre Flotte.",
     category: "Nachhaltigkeit",
     readMin: 7,
@@ -235,8 +235,8 @@ const baseArticles: Article[] = [
   {
     slug: "fuhrparkmanagement-kosten-senken-tco",
     title: "Modernes Fuhrparkmanagement: 7 Strategien zur Senkung der Total Cost of Ownership (TCO)",
-    metaTitle: "Fuhrparkmanagement: 7 Strategien zur Senkung der TCO | Rasolution",
-    description: "Total Cost of Ownership im Fuhrpark verstehen und senken: Datenbasis, Car-Policy, Auslastung, Elektrifizierung, Schadenmanagement, Fahrerverhalten und Dienstrad als Ergänzung.",
+    metaTitle: "TCO-Analyse Fuhrpark (2027): Gesamtkosten berechnen & senken | RASOLUTION",
+    description: "Praxisleitfaden zur TCO-Analyse im Fuhrpark: Versteckte Kosten aufdecken, Fuhrparkkosten um bis zu 20 % senken – inkl. 0,25-%-Rechner & B2B-Maßnahmenplan.",
     teaser: "Der Kaufpreis ist nur ein Teil der Rechnung. Mit diesen sieben Strategien senken Sie die Gesamtkosten Ihrer Flotte nachhaltig.",
     category: "Fuhrparkmanagement",
     readMin: 8,
@@ -328,8 +328,8 @@ const baseArticles: Article[] = [
   {
     slug: "ebike-akku-lebensdauer-pflege-flotte",
     title: "E-Bike Akku-Guide: State of Health (SoH), Lebensdauer & Pflege im Flottenalltag",
-    metaTitle: "E-Bike Akku: State of Health, Lebensdauer & Pflege in der Flotte | Rasolution",
-    description: "Was der State of Health eines E-Bike-Akkus aussagt, wie lange Akkus halten und wie Sie Akkus in Unternehmensflotten richtig laden, lagern und prüfen.",
+    metaTitle: "E-Bike Akku Lebensdauer & Wartung: Praxis-Guide für Flotten (2027)",
+    description: "Wie lange hält ein E-Bike Akku wirklich? Alles zu Lebensdauer, Ladezyklen, richtiger Akkupflege & Wartung im gewerblichen Einsatz.",
     teaser: "Der Akku ist das teuerste Bauteil eines E-Bikes. So erkennen Sie seinen Zustand und verlängern seine Lebensdauer im Flottenbetrieb.",
     category: "Technik & Wartung",
     readMin: 7,

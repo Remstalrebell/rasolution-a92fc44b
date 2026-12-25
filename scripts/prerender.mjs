@@ -12,13 +12,14 @@ await build({ logLevel: "warn", build: { ssr: "src/entry-server.tsx", outDir: ss
 const { render } = await import(pathToFileURL(path.join(ssrOut, "entry-server.js")).href);
 
 const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8");
-const routes = [...sitemap.matchAll(/<loc>https:\/\/rasolution\.io([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+const urls = [...sitemap.matchAll(/<loc>(https:\/\/rasolution\.io[^<]*)<\/loc>/g)].map((m) => m[1]);
 const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-for (const route of routes) {
-  const { html, meta, schema } = render(route);
-  const url = "https://rasolution.io" + route;
+for (const sitemapUrl of urls) {
+  const route = new URL(sitemapUrl).pathname;
+  const { html, meta, schema, url } = render(route);
+  if (url !== sitemapUrl) throw new Error(`Sitemap/Canonical mismatch: ${sitemapUrl} !== ${url}`);
   let out = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(meta.description)}" />`)
